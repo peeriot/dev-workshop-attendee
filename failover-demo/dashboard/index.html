@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myrmic demo</title>
+<link rel="stylesheet" href="./style.css"><script src="./app.js" defer></script>
+</head>
+<body><main>
+<header><div><p class="label">Myrmic demo</p><h1>RuuviTag readings</h1></div><span id="connection" class="badge" role="status">Connecting…</span></header>
+<section class="runtime" aria-label="Sensor status">
+  <div><p class="label">Active board</p><h2 id="node">Waiting for sensor</h2><p id="cellStatus" role="status">No heartbeat yet</p><p id="lastHeartbeat">Last heartbeat: —</p></div>
+  <div class="counter"><p class="label">Heartbeat counter</p><strong id="counter">—</strong><p id="restartNotice" role="status">Resets when the Cell restarts</p></div>
+</section>
+<section class="readings" aria-label="Sensor readings">
+  <article><h2>Temperature</h2><p><strong id="temperature">—</strong><span> °C</span></p></article>
+  <article><h2>Humidity</h2><p><strong id="humidity">—</strong><span> %</span></p></article>
+</section>
+<div class="charts">
+  <section class="chartPanel" aria-labelledby="temperatureHistoryTitle">
+    <div class="sectionHead"><div><h2 id="temperatureHistoryTitle">Temperature history</h2><p>Saved on the laptop</p></div><p id="lastReading">Waiting for a reading</p></div>
+    <svg id="chart" viewBox="0 0 500 240" role="img" aria-label="Recent temperature readings"><text x="250" y="120" text-anchor="middle">Waiting for a reading</text></svg>
+  </section>
+  <section class="chartPanel" aria-labelledby="humidityHistoryTitle">
+    <div class="sectionHead"><div><h2 id="humidityHistoryTitle">Humidity history</h2><p>Saved on the laptop</p></div><p id="humidityLastReading">Waiting for a reading</p></div>
+    <svg id="humidityChart" viewBox="0 0 500 240" role="img" aria-label="Recent humidity readings"><text x="250" y="120" text-anchor="middle">Waiting for a reading</text></svg>
+  </section>
+</div>
+<footer><p>Unplug the active board to see the other take over.</p><p id="detail" role="status" hidden></p></footer>
+</main></body>
+</html>

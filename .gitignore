@@ -1,0 +1,4 @@
+**/target/
+**/espflash.toml
+failover-demo/data/
+*.nest

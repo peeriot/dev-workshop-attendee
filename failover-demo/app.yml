@@ -1,0 +1,22 @@
+name: rustlab
+
+classes:
+  - id: collector
+    build:
+      path: ./cells/collector
+
+  - id: sensor
+    build:
+      path: ./cells/sensor
+      platforms: [esp32c6]
+
+instances:
+  - class: collector
+    srn: rustlab-collector
+    tags: [linux]
+    restart: on-error
+
+  - class: sensor
+    srn: rustlab-sensor
+    tags: [esp32c6, ble]
+    restart: on-error

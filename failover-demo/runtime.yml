@@ -1,0 +1,7 @@
+# Start from the project root. Keep the database across laptop runtime restarts.
+db:
+  directory: ./data
+execution:
+  mailbox_poll_interval_ms: 200
+gateway:
+  port: 8080

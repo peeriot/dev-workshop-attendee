@@ -1,0 +1,9 @@
+[package]
+name = "rustlab-messages"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+myrmic-sdk = "=0.7.1"
+serde = { version = "1", default-features = false, features = ["alloc", "derive"] }

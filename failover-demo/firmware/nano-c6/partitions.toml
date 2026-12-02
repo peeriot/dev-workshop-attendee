@@ -1,0 +1,5 @@
+# NanoC6: 4 MB flash. Reserve space for the Cell's AOT module.
+[partitions]
+firmware_size = "3584K"
+aot_size = "512K"
+flash_size = "4M"

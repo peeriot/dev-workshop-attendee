@@ -1,0 +1,29 @@
+[package]
+name = "rustlab-nano-c6-firmware"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[package.metadata.myrmic]
+firmware = "esp32"
+
+[profile.release]
+lto = "thin"
+
+[features]
+default = ["esp32c6", "ble"]
+esp32c6 = ["esp-firmware/esp32c6"]
+ble = ["esp-firmware/ble"]
+
+[dependencies]
+embassy-futures = "0.1"
+esp-firmware = { git = "https://github.com/peeriot/myrmic.git", rev = "437a1c89" }
+
+[build-dependencies]
+esp-firmware-build = { git = "https://github.com/peeriot/myrmic.git", rev = "437a1c89" }
+
+# The shared firmware macros inspect sibling chip features as well.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("esp32c5", "esp32c61"))'] }
